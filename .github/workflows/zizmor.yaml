@@ -1,0 +1,21 @@
+# Workflow security analysis with zizmor. For details, see
+# https://main--docsydocs.netlify.app/project/build/ci-cd/#workflow-security-analysis
+
+name: zizmor
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '45 9 * * 5' # weekly: refreshes the online audits' advisory data
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  zizmor:
+    permissions:
+      contents: read
+      security-events: write # SARIF upload to code scanning
+    uses: open-telemetry/shared-workflows/.github/workflows/zizmor.yml@e08215a06572ffdd2d30a22f3a8117f863698371 # v0.28.0
+    with: { persona: pedantic }
