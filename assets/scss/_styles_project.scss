@@ -21,3 +21,7 @@ https://www.docsy.dev/docs/content/lookandfeel/#project-style-files
     color: tint-color($primary, 80%) !important;
   }
 }
+.td-navbar .navbar-brand__name {
+  display: none;
+}
+

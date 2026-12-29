@@ -1,3 +1,3 @@
 ---
-title: Releases
+title: Meeting Minutes
 ---

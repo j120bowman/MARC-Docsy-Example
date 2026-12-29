@@ -1,12 +1,12 @@
 ---
-title: About Goldydocs
-linkTitle: About
-description: A sample site using the Docsy Hugo theme.
+title: About Michigan Area Repeater Council
+linkTitle: About MARC
+description: Who is MARC and how to contact us.
 menu: { main: { weight: 10 } }
 ---
 
 {{% blocks/cover
-  title="About Goldydocs"
+  title="About MARC"
   height="auto td-below-navbar"
   image_anchor="bottom"
 %}}
@@ -19,21 +19,23 @@ menu: { main: { weight: 10 } }
 
 {{% blocks/lead color="white" %}}
 
-Goldydocs is a sample site using the [Docsy](https://github.com/docsy/docsy)
-Hugo theme that shows what it can do and provides you with a template site
-structure. It’s designed for you to clone and edit as much as you like. See the
-different sections of the documentation and site for more ideas.
+# Volunteers 
+
+The Michigan Area Repeater council is operated by a group of volunteers from across the lower peninsula of Michigan. 
 
 {{% /blocks/lead %}}
 
-{{% blocks/section type="row text-center h1" %}}
+{{% blocks/section type="row text-left h3" %}}
 
-This is another section with center alignment
+# Operational Leadership                    
+
+| Role           | Volunteer      | Background                                                                                                                                                                                                                                                                                        |
+|----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| President      | Keith Armitage |                                                                                                                                                                                                                                                                                                   |
+| Vice President |                |                                                                                                                                                                                                                                                                                                   |
+| Treasurer      | Roy Watts      |                                                                                                                                                                                                                                                                                                   |
+| Coordinator    | Dan Thompson   | Dan has been an active member of MARC  for over 25 years, serving in coordination,  leadership, and data/systems management roles.                                                                                                                                                                |
+| Coordinator    | Jon Blome      | Jon has been a MARC coordinator for over 3 years.  Jon is also active professionally supporting communications teams for complex incidents  nationwide (forest fires and other natural and man-made disaters), designing and  maintaining ad hoc linked repeater networks  supporting operations. |
 
 {{% /blocks/section %}}
 
-{{% blocks/section type="h1" %}}
-
-This is another section with default alignment
-
-{{% /blocks/section %}}

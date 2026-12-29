@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="#0B192C" />
+  
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#F9A825" stroke-width="14" />
+
+  
+  <g fill="none" stroke="#1E88E5" stroke-width="8" stroke-linecap="round">
+    <path d="M 142 292 A 138 138 0 0 1 168 158" />
+    <path d="M 370 292 A 138 138 0 0 0 344 158" />
+    <path d="M 186 128 A 140 140 0 0 1 326 128" />
+  </g>
+  <g fill="none" stroke="#1E88E5" stroke-width="6" stroke-linecap="round" opacity="0.55">
+    <path d="M 168 292 A 108 108 0 0 1 190 176" />
+    <path d="M 344 292 A 108 108 0 0 0 322 176" />
+  </g>
+
+  
+  <g fill="none" stroke="#FBC02D" stroke-width="9" stroke-linecap="round">
+    
+    <path d="M 226 198 A 40 40 0 0 1 226 142" />
+    <path d="M 206 212 A 64 64 0 0 1 206 128" />
+    <path d="M 186 226 A 88 88 0 0 1 186 114" />
+    
+    <path d="M 286 198 A 40 40 0 0 0 286 142" />
+    <path d="M 306 212 A 64 64 0 0 0 306 128" />
+    <path d="M 326 226 A 88 88 0 0 0 326 114" />
+  </g>
+
+  
+  <polygon points="158,200 134,252 152,252 142,298 170,242 152,242" fill="#F9A825" />
+  <polygon points="354,200 378,252 360,252 370,298 342,242 360,242" fill="#F9A825" />
+
+  
+  <g stroke="#F9A825" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <line x1="256" y1="168" x2="210" y2="338" />
+    <line x1="256" y1="168" x2="302" y2="338" />
+    
+    <line x1="256" y1="168" x2="256" y2="338" />
+    
+    <line x1="242" y1="220" x2="270" y2="220" />
+    <line x1="228" y1="272" x2="284" y2="272" />
+    <line x1="242" y1="220" x2="284" y2="272" />
+    <line x1="270" y1="220" x2="228" y2="272" />
+    <line x1="228" y1="272" x2="298" y2="328" />
+    <line x1="284" y1="272" x2="214" y2="328" />
+  </g>
+
+  
+  <circle cx="256" cy="164" r="16" fill="#FBC02D" />
+  <circle cx="251" cy="159" r="5" fill="#FFF9C4" />
+
+  
+  <text x="256" y="422" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="112" letter-spacing="8" fill="#FFFFFF" stroke="#F9A825" stroke-width="5">MARC</text>
+</svg>

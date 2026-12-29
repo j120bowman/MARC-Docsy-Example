@@ -24,9 +24,9 @@ function langMenu(html) {
 }
 
 test('language selector marks untranslated languages as disabled', (t) => {
-  // /docs/tasks/ exists only in English: the menu should show an active
+  // /coordination/band-plan/ exists only in English: the menu should show an active
   // entry (English) and disabled, link-less entries for no and fa.
-  const menu = langMenu(page('docs/tasks'));
+  const menu = langMenu(page('coordination/band-plan'));
   const active = menu.match(/class="dropdown-item active"/g) ?? [];
   const disabled = menu.match(/class="dropdown-item disabled"/g) ?? [];
   assert.equal(active.length, 1, 'one active language entry');
@@ -39,14 +39,14 @@ test('language selector marks untranslated languages as disabled', (t) => {
 });
 
 test('language selector links to existing translations', (t) => {
-  // /docs/overview/ has a Persian translation: the menu should link to it.
-  const menu = langMenu(page('docs/overview'));
+  // /coordination/overview/ has a Persian translation: the menu should link to it.
+  const menu = langMenu(page('coordination/overview'));
   assert.match(
     menu,
-    /<a class="dropdown-item" href="\/fa\/docs\/overview\/"/,
+    /<a class="dropdown-item" href="\/fa\/coordination\/overview\/"/,
     'links to the Persian translation',
   );
-  t.diagnostic('fa translation link present on /docs/overview/');
+  t.diagnostic('fa translation link present on /coordination/overview/');
 });
 
 test('Persian pages render right-to-left', (t) => {

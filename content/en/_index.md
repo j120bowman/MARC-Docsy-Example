@@ -1,12 +1,12 @@
 ---
-title: Goldydocs
-description: Porridge temperature assessment &mdash; in the cloud!
+title: MARC
+description: "The Michigan Area Repeater Council (MARC) serves the amateur radio community in the lower peninsula through frequncy coordination of amateur radio repeaters, promoting efficient use of the allocated amateur radio spectrum."
 params:
   body_class: td-navbar-links-all-active
 ---
 
 {{% blocks/cover
-  title="Welcome to Goldydocs: A Docsy Example and Starter Project!"
+  title="Welcome to the Michigan Area Repeater Council!"
   height="full td-below-navbar"
   image_anchor="top"
 %}}
@@ -23,7 +23,7 @@ params:
 
 <!-- prettier-ignore -->
 <div class="td-cta-buttons my-5">
-  <a {{% _param btn-lg primary %}} href="docs/">
+  <a {{% _param btn-lg primary %}} href="coordination/">
     Learn more
   </a>
   <a {{% _param btn-lg secondary %}}
@@ -40,41 +40,34 @@ params:
 
 {{% blocks/lead color="white" %}}
 
-Goldydocs provides a single web UI providing visibility into porridge
-temperature, chair size, and bed softness metrics! You can even find out who's
-been eating **your** porridge.
 
-(Sadly, Goldydocs isn't a real project, but you can use this site as an example
-to create your own real websites with [Docsy](https://docsy.dev))
 
 {{% /blocks/lead %}}
 
 {{% blocks/section color="primary" type="row" %}}
 
-{{% blocks/feature title="New chair metrics!" icon="fa-lightbulb" %}}
+{{% blocks/feature title="Placeholder!" icon="fa-lightbulb" %}}
 
-The Goldydocs UI now shows chair size metrics by default.
+placeholder 1 text.
 
-Please follow this space for updates!
-
-{{% /blocks/feature %}}
-
-{{% blocks/feature
-  title="Contributions welcome!" icon="fab fa-github"
-  url="https://github.com/docsy/docsy-example"
-%}}
-
-We do a [Pull Request](https://github.com/docsy/docsy-example/pulls)
-contributions workflow on **GitHub**. New users are always welcome!
 
 {{% /blocks/feature %}}
 
 {{% blocks/feature
-  title="Follow us on X!" icon="fab fa-x-twitter"
-  url="https://x.com/docsydocs"
+  title="Placeholder2!" icon="fab fa-github"
+  url="https://www.miarc.com"
 %}}
 
-For announcement of latest features etc.
+[Current MARC Website](https://www.miarc.com)
+
+{{% /blocks/feature %}}
+
+{{% blocks/feature
+  title="Placeholder 3!" icon="fab fa-x-twitter"
+  url="https://miarc.com"
+%}}
+
+Sample Text
 
 {{% /blocks/feature %}}
 

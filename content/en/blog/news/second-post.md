@@ -7,7 +7,7 @@ description: >
 ---
 
 This is a **placeholder page**. For an example of the kind of content that can
-be added here, see the [example page](/docs/getting-started/example-page/).
+be added here, see the [example page](/coordination/getting-started/example-page/).
 
 ## Welcome!
 

@@ -1,13 +1,13 @@
 ---
 title: Another Great Release
-date: 2018-01-04
+date: 2019-01-04
 description: >
   A short lead description about this content page. Text here can also be
   **bold** or _italic_ and can even be split over multiple paragraphs.
 ---
 
 This is a **placeholder page**. For an example of the kind of content that can
-be added here, see the [example page](/docs/getting-started/example-page/).
+be added here, see the [example page](/coordination/getting-started/example-page/).
 
 ## Welcome!
 
