@@ -25,3 +25,40 @@ https://www.docsy.dev/docs/content/lookandfeel/#project-style-files
   display: none;
 }
 
+// Logo and navbar are smaller on mobile and larger from the md breakpoint up.
+.td-navbar .navbar-brand svg {
+  height: 3.5rem;
+  width: auto;
+}
+
+@media (max-width: 767.98px) {
+  .td-navbar {
+    min-height: 7.5rem; // 5rem brand row + 2.5rem link row
+  }
+}
+
+@media (min-width: 768px) {
+  .td-navbar .navbar-brand svg {
+    height: 6rem;
+  }
+}
+
+// Right-hand TOC column is omitted from docs/blog layouts.
+.td-no-left-sidebar .td-main {
+  .td-sidebar-toc {
+    display: none !important;
+  }
+
+  > div > main {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0;
+
+    .td-content,
+    .td-breadcrumbs {
+      max-width: 100%;
+    }
+  }
+}
+
