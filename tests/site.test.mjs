@@ -1,57 +1,53 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Validates the navbar language selector and RTL rendering in the generated
-// site (public/). Assumes the site has been built (`npm run build`); in the
-// `test-only` chain, `check:links` builds first.
+// Validates the generated site (public/). Assumes the site has been built
+// (`npm run build`); in the `test-only` chain, `check:links` builds first.
 
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+const read = (relPath) => readFileSync(join(publicDir, relPath), 'utf8');
 
-function page(relPath) {
-  return readFileSync(join(publicDir, relPath, 'index.html'), 'utf8');
-}
-
-// Extract the language-menu markup from a page.
-function langMenu(html) {
-  const m = html.match(
-    /<div class="td-lang-menu dropdown">[\s\S]*?<\/ul>\s*<\/div>/,
-  );
-  assert.ok(m, 'page has a td-lang-menu language selector');
-  return m[0];
-}
-
-test('language selector marks untranslated languages as disabled', (t) => {
-  // /coordination/band-plan/ exists only in English: the menu should show an active
-  // entry (English) and disabled, link-less entries for no and fa.
-  const menu = langMenu(page('coordination/band-plan'));
-  const active = menu.match(/class="dropdown-item active"/g) ?? [];
-  const disabled = menu.match(/class="dropdown-item disabled"/g) ?? [];
-  assert.equal(active.length, 1, 'one active language entry');
-  assert.equal(disabled.length, 2, 'two disabled (untranslated) entries');
-  assert.ok(
-    !/<a[^>]*class="dropdown-item (active|disabled)"/.test(menu),
-    'active/disabled entries are not links',
-  );
-  t.diagnostic(`active: ${active.length}, disabled: ${disabled.length}`);
+test('main pages are built', () => {
+  for (const page of [
+    '',
+    'about',
+    'blog',
+    'blog/meeting-minutes',
+    'coordination',
+    'coordination/faq',
+    'coordination/request',
+    'coordination/band-plan',
+    'coordination/band-plan/10-m',
+  ]) {
+    assert.ok(
+      existsSync(join(publicDir, page, 'index.html')),
+      `/${page} is built`,
+    );
+  }
 });
 
-test('language selector links to existing translations', (t) => {
-  // /coordination/overview/ has a Persian translation: the menu should link to it.
-  const menu = langMenu(page('coordination/overview'));
+test('workers.dev responses ask search engines not to index', () => {
   assert.match(
-    menu,
-    /<a class="dropdown-item" href="\/fa\/coordination\/overview\/"/,
-    'links to the Persian translation',
+    read('_headers'),
+    /^https:\/\/:worker\.jsblome\.workers\.dev\/\*\r?\n\s+X-Robots-Tag: noindex, nofollow$/m,
   );
-  t.diagnostic('fa translation link present on /coordination/overview/');
+  // Crawlers must be able to fetch pages to see the header.
+  assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/\s*$/m);
 });
 
-test('Persian pages render right-to-left', (t) => {
-  const html = page('fa');
-  assert.match(html, /<html[^>]*\bdir="rtl"/, 'html element has dir="rtl"');
-  assert.match(html, /<html[^>]*\blang="fa"/, 'html element has lang="fa"');
-  t.diagnostic('fa home page has dir="rtl" and lang="fa"');
+test('aliases are written as redirects', () => {
+  assert.match(read('_redirects'), /^\/docs\/ \/coordination\/ 301$/m);
+});
+
+test('Docsy sample material is gone', () => {
+  const leftovers =
+    /docsy\.dev|github\.com\/docsy|Docsy Authors|Docsy example|example\.org|policies\.google\.com|USERNAME\/REPOSITORY|td-page-meta__edit/i;
+  const pages = globSync('**/*.html', { cwd: publicDir });
+  assert.ok(pages.length > 0, 'site has HTML pages');
+  for (const page of pages) {
+    assert.equal(read(page).match(leftovers)?.[0], undefined, page);
+  }
 });

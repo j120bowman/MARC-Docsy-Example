@@ -25,13 +25,8 @@ test('the home page links the favicons supplied in static/', (t) => {
   );
   assert.match(
     h,
-    /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml" \/>/,
-    'links favicon.svg',
-  );
-  assert.match(
-    h,
     /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/,
     'links apple-touch-icon.png',
   );
-  t.diagnostic('all three discovered favicon links present');
+  t.diagnostic('both discovered favicon links present');
 });

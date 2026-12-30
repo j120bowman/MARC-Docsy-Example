@@ -1,7 +1,7 @@
 ---
 title: Band Plans
 description: MI Lower Peninsula Band Plan.
-date: 2027-01-01
+date: 2026-12-30
 type: docs
 weight: 6
 aliases:

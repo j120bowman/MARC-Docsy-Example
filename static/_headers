@@ -1,0 +1,5 @@
+# Keep the development site out of search results.
+# This rule applies only to workers.dev addresses, so a custom domain
+# such as www.miarc.com can be indexed.
+https://:worker.jsblome.workers.dev/*
+  X-Robots-Tag: noindex, nofollow

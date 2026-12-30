@@ -11,7 +11,9 @@ cSpell:ignore hugo
       {{ if findRE `\s` . -}}
         {{ errorf "One of the front matter aliases in %q contains whitespace" $p.String -}}
       {{ end -}}
-      {{ printf "%s %s 301\n" . $p.RelPermalink -}}
+      {{/* Cloudflare matches paths exactly, so cover both slash forms. */ -}}
+      {{ $from := strings.TrimSuffix "/" . -}}
+      {{ printf "%s %s 301\n%s/ %s 301\n" $from $p.RelPermalink $from $p.RelPermalink -}}
     {{ end -}}
   {{ end -}}
 {{ end -}}

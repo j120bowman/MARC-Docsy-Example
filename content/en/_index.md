@@ -26,12 +26,6 @@ params:
   <a {{% _param btn-lg primary %}} href="coordination/">
     Learn more
   </a>
-  <a {{% _param btn-lg secondary %}}
-    href="{{% param github_repo %}}"
-    target="_blank" rel="noopener noreferrer">
-    Get the code
-    {{% _param FA brands github "" %}}
-  </a>
 </div>
 
 {{% blocks/link-down color="info" %}}
@@ -70,17 +64,5 @@ placeholder 1 text.
 Sample Text
 
 {{% /blocks/feature %}}
-
-{{% /blocks/section %}}
-
-{{% blocks/section color="white" type="row text-center h1" %}}
-
-This is the second section
-
-{{% /blocks/section %}}
-
-{{% blocks/section color="secondary" type="row text-center h1" %}}
-
-This is the another section with center alignment
 
 {{% /blocks/section %}}

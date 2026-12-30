@@ -1,4 +1,5 @@
-baseURL: https://example.docsy.dev
+# Change this to https://www.miarc.com when the site goes live.
+baseURL: https://marc.jsblome.workers.dev
 title: MARC
 
 # cSpell:ignore goldmark github hugo readingtime docsy subdir lastmod pygments linenos catmullrom norsk gu slugorcontentbasename
@@ -10,7 +11,16 @@ defaultContentLanguageInSubdir: false
 # Useful when translating.
 enableMissingTranslationPlaceholders: true
 
+# Keep robots.txt open to crawlers. Search indexing of the development site is
+# blocked by the X-Robots-Tag header in static/_headers, which crawlers must
+# be allowed to fetch.
 enableRobotsTXT: true
+
+# Google Analytics. To turn it on, uncomment the three lines below and replace
+# G-XXXXXXXXXX with your Measurement ID. It runs only on the deployed site.
+# services:
+#   googleAnalytics:
+#     id: G-XXXXXXXXXX
 
 # Will give values to .Lastmod etc.
 enableGitInfo: true
@@ -58,10 +68,9 @@ languages:
     label: English
     title: MARC
     params:
-      description: A Docsy example site
-  # cSpell:disable
- 
-  
+      description: >-
+        The Michigan Area Repeater Council (MARC) coordinates amateur radio
+        repeaters in Michigan's Lower Peninsula.
 
 markup:
   goldmark:
@@ -78,7 +87,7 @@ markup:
     # guessSyntax: true
 
 # Output formats per page kind, beyond HTML. Remove `print` to drop the "print
-# entire section" link; `redirects` writes the Netlify `_redirects` file;
+# entire section" link; `redirects` writes the Cloudflare `_redirects` file;
 # `markdown` and `LLMS` are Docsy's agent support (Markdown page versions and a
 # per-site llms.txt), see https://www.docsy.dev/docs/content/agent-support/.
 outputs:
@@ -91,7 +100,7 @@ outputs:
 params:
   taxonomy:
     # set taxonomyCloud = [] to hide taxonomy clouds
-    taxonomyCloud: [tags, categories]
+    taxonomyCloud: []
 
     # If used, must have same length as taxonomyCloud
     taxonomyCloudTitle: [Tag Cloud, Categories]
@@ -99,7 +108,8 @@ params:
     # set taxonomyPageHeader = [] to hide taxonomies on the page headers
     taxonomyPageHeader: [tags, categories]
 
-  privacy_policy: https://policies.google.com/privacy
+  # Link shown in the footer once a privacy policy exists.
+  # privacy_policy: /privacy/
 
   # First one is picked as the Twitter card image if not set on page.
   # images: [images/project-illustration.png]
@@ -113,38 +123,15 @@ params:
   # Set this flag to "true" if you want to display the banner.
   archived_version: false
 
-  # The version number for the version of the docs represented in this doc set.
-  # Used in the "version-banner" partial to display a version number for the
-  # current doc set.
-  version: 0.19.0
-
-  # Repository configuration (URLs for in-page links to opening issues and suggesting changes)
-  github_repo: https://github.com/docsy/docsy-example
-
-  # An optional link to a related project repo. For example, the sibling repository where your product code lives.
-  github_project_repo: https://github.com/docsy/docsy
-
-  # Specify a value here if your content directory is not in your repo's root directory
-  # github_subdir: ""
-
-  # Change this if your GitHub repo does not have "main" as the default branch,
-  # or if you want to reference another branch in your GitHub links
-  github_branch: main
-
-  # Google Custom Search Engine ID. Remove or comment out to disable search.
-  gcs_engine_id: d72aa9b2712488cc3
-
   # Enable Lunr.js offline search
-  offlineSearch: false
+  offlineSearch: true
 
   # Enable syntax highlighting and copy buttons on code blocks with Prism
   prism_syntax_highlighting: false
 
   copyright:
-    authors: >-
-      Docsy Authors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-    from_year: 2018
-    to_year: present
+    # The year defaults to the year the site was built.
+    authors: Michigan Area Repeater Council
 
   # User interface configuration
   ui:
@@ -163,80 +150,27 @@ params:
     # Enable light/dark mode toggle menu in the navbar
     showLightDarkModeMenu: true
 
-    # Adds a H2 section titled "Feedback" to the bottom of each doc. The responses are sent to Google Analytics as events.
-    # This feature depends on [services.googleAnalytics] and will be disabled if "services.googleAnalytics.id" is not set.
-    # If you want this feature, but occasionally need to remove the "Feedback" section from a single page,
-    # add "hide_feedback: true" to the page's front matter.
+    # Adds a "Feedback" section to the bottom of each doc. Responses are sent
+    # to Google Analytics as events, so this needs services.googleAnalytics.id.
     feedback:
-      enable: true
-      # The responses that the user sees after clicking "yes" (the page was helpful) or "no" (the page was not helpful).
-      yes: >-
-        Glad to hear it! Please <a
-        href="https://github.com/USERNAME/REPOSITORY/issues/new">tell us how we
-        can improve</a>.
-      no: >-
-        Sorry to hear that. Please <a
-        href="https://github.com/USERNAME/REPOSITORY/issues/new">tell us how we
-        can improve</a>.
+      enable: false
 
     # Adds a reading time to the top of each doc.
     # If you want this feature, but occasionally need to remove the Reading time from a single page,
     # add "hide_readingtime: true" to the page's front matter
     readingtime:
       enable: false
-  mainBranchPreviewURL: https://main--goldydocs.netlify.app/
   # Docs helpers: use with _param
   btn-lg: class="btn btn-lg btn-{1}" role="button"
   FA: <i class="fa-{1} fa-{2} text-{3} px-1"></i>
 
-  links:
-    # End user relevant links. These will show up on left side of footer and in the community page if you have one.
-    user:
-      - name: User mailing list
-        url: https://example.org/mail
-        icon: fa fa-envelope
-        desc: Discussion and help from your fellow users
-      - name: X
-        url: https://example.org/x
-        icon: fab fa-x-twitter
-        desc: Follow us on X to get the latest news!
-      - name: Stack Overflow
-        url: https://example.org/stack
-        icon: fab fa-stack-overflow
-        desc: Practical questions and curated answers
-    # Developer relevant links. These will show up on right side of footer and in the community page if you have one.
-    developer:
-      - name: Site info
-        url: /site/
-        icon: fa-solid fa-hammer
-        desc: Site build information.
-      - name: GitHub
-        url: https://github.com/docsy/docsy
-        icon: fab fa-github
-        desc: Development takes place here!
-      - name: Slack
-        url: https://example.org/slack
-        icon: fab fa-slack
-        desc: Chat with other project developers
-      - name: Developer mailing list
-        url: https://example.org/mail
-        icon: fa fa-envelope
-        desc: Discuss development issues around the project
-
-security:
-  funcs: # cspell:disable-line
-    getenv: # cspell:disable-line
-      # Netlify build env var
-      - ^(BRANCH|BUILD_ID|COMMIT_REF|CONTEXT|DEPLOY_ID|NETLIFY|PULL_REQUEST|REVIEW_ID)$
-  node:
-    permissions:
-      # Project root, and the maintainers' snapshot repo as seen from the
-      # primary clone and from a task worktree (CONTRIBUTING.md § Built-site
-      # snapshot); sites made from this template can drop the `node` block.
-      allowRead:
-        - .
-        - ../docsy-example.g
-        - ../../../docsy-example.g
+  # Footer icon links. Uncomment and edit to add one.
+  # links:
+  #   user:
+  #     - name: Contact MARC
+  #       url: mailto:someone@example.com
+  #       icon: fa fa-envelope
+  #       desc: Email the council
 
 module:
   # Uncomment the next line to build and serve using local docsy clone declared in the named Hugo workspace:
