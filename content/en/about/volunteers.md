@@ -1,33 +1,12 @@
 ---
-title: About Michigan Area Repeater Council
-linkTitle: About MARC
-description: Who is MARC and how to contact us.
-menu: { main: { weight: 10 } }
+title: Volunteers
+description: The volunteers who operate MARC.
+weight: 50
 ---
 
-{{% blocks/cover
-  title="About MARC"
-  height="auto td-below-navbar"
-  image_anchor="bottom"
-%}}
+The Michigan Area Repeater council is operated by a group of volunteers from across the lower peninsula of Michigan.
 
-<!-- prettier-ignore -->
-{{% _param description %}}
-{.display-6}
-
-{{% /blocks/cover %}}
-
-{{% blocks/lead color="white" %}}
-
-# Volunteers 
-
-The Michigan Area Repeater council is operated by a group of volunteers from across the lower peninsula of Michigan. 
-
-{{% /blocks/lead %}}
-
-{{% blocks/section type="row text-left h3" %}}
-
-# Operational Leadership                    
+## Operational Leadership
 
 | Role           | Volunteer      | Background                                                                                                                                                                                                                                                                                        |
 |----------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -36,6 +15,3 @@ The Michigan Area Repeater council is operated by a group of volunteers from acr
 | Treasurer      | Roy Watts      |                                                                                                                                                                                                                                                                                                   |
 | Coordinator    | Dan Thompson   | Dan has been an active member of MARC  for over 25 years, serving in coordination,  leadership, and data/systems management roles.                                                                                                                                                                |
 | Coordinator    | Jon Blome      | Jon has been a MARC coordinator for over 3 years.  Jon is also active professionally supporting communications teams for complex incidents  nationwide (forest fires and other natural and man-made disaters), designing and  maintaining ad hoc linked repeater networks  supporting operations. |
-
-{{% /blocks/section %}}
-

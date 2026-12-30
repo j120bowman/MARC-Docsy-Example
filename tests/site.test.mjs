@@ -14,6 +14,11 @@ test('main pages are built', () => {
   for (const page of [
     '',
     'about',
+    'about/bylaws',
+    'about/standards',
+    'about/procedures',
+    'about/resolutions',
+    'about/volunteers',
     'blog',
     'blog/meeting-minutes',
     'coordination',
