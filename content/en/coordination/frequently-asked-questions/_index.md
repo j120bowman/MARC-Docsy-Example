@@ -6,14 +6,6 @@ weight: 5
 ---
 
 ___
----
-title: "Amateur Radio Frequency Coordination FAQ"
-linkTitle: "FAQ"
-weight: 90
-description: "Answers on coordination authority, applications, digital modes, maintenance, and interference."
----
-
-> *Note for editors:* This draft consolidates common frequency coordination questions into five sections plus a quick-reference glossary. Before publishing, double-check any council-specific items—such as membership policies, fee structures, trial/construction window lengths, and contact URLs—to match your organization’s current bylaws and bandplan.
 
 ## 1. Authority, Role & Definitions
 
@@ -216,7 +208,8 @@ In short, staying responsive and keeping your coordinator in the loop is the sim
 <details>
 <summary>What steps should I take for interference on my coordinated frequency?</summary>
 
-While MARC provide coordination service to the amateur community, MARC does not perform an enforcement role. Instead, MARC simply provides documentation of coordination status for the "protected" repeater.
+> [!IMPORTANT]
+>While MARC provide coordination service to the amateur community, MARC does not perform an enforcement role. Instead, MARC simply provides documentation of coordination status for the "protected" repeater.
 
 Whether you’re dealing with a drifting transmitter, a new repeater popping up nearby, or malicious jamming, a calm, methodical approach gets the best results:
 1. **Verify your own station first.** Double-check your antenna, feedline, filters, and receiver front end to make sure the problem isn’t local noise, intermodulation, or a hardware fault at your own site.
